@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>长护险商机及项目抓手（只读共享版）</title>
+<style>
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface2:#f6f8fb; --ink:#16233a; --muted:#5b6b84; --faint:#8a97ad;
+  --line:#dde4ee; --brand:#0f4c9c; --brand2:#0b356e; --accent:#0e7c86;
+  --green:#137547; --green-bg:#e2f3e9; --orange:#c2510a; --orange-bg:#fdeadd;
+  --blue:#1d5fc4; --blue-bg:#e3edfd; --purple:#6d3bc4; --purple-bg:#eee6fd;
+  --red:#b42318; --red-bg:#fde8e5; --amber:#9a6700; --amber-bg:#fdf0d2; --gray-bg:#e9edf3;
+  --shadow:0 1px 2px rgba(16,35,66,.06),0 8px 24px rgba(16,35,66,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1420; --surface:#162032; --surface2:#1a2740; --ink:#e8eef8; --muted:#a7b4c9; --faint:#7e8da6;
+    --line:#2a3a55; --brand:#5b9cf5; --brand2:#9cc4fa; --accent:#3fc1cc;
+    --green:#4ade9e; --green-bg:#123527; --orange:#ffa25e; --orange-bg:#3d2412;
+    --blue:#7fb0f7; --blue-bg:#1a3055; --purple:#c0a1f7; --purple-bg:#2c1f4d;
+    --red:#ff9a8f; --red-bg:#40201c; --amber:#f5c95c; --amber-bg:#3a2f10; --gray-bg:#24334c;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:40px;font:inherit;color:inherit}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+
+/* header */
+.hero{background:linear-gradient(135deg,var(--brand2),var(--brand) 55%,var(--accent));color:#fff;
+  margin:0 -16px;padding:26px 20px 22px;border-radius:0 0 20px 20px}
+@media(min-width:720px){.hero{margin:18px 0 0;border-radius:20px;padding:32px 34px 28px}}
+.hero .kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;opacity:.92}
+.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+  padding:2px 10px;border-radius:999px;font-weight:600}
+.hero h1{margin:10px 0 6px;font-size:clamp(24px,5.4vw,36px);line-height:1.2;letter-spacing:.01em}
+.hero p{margin:0;font-size:14px;opacity:.94;max-width:760px}
+.hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;opacity:.95}
+.hero .meta b{font-size:16px}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+
+section{margin-top:26px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{margin:0;font-size:20px}
+.sec-head .sub{color:var(--muted);font-size:13px}
+.sec-head .count{margin-left:auto;color:var(--faint);font-size:13px}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.metrics{grid-template-columns:repeat(4,1fr);gap:14px}}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.metric .num{font-size:32px;font-weight:800;line-height:1.1}
+.metric .lab{font-weight:700;margin-top:2px}
+.metric .note{color:var(--muted);font-size:12.5px;margin-top:2px}
+.metric.m-green .num{color:var(--green)} .metric.m-orange .num{color:var(--orange)}
+.metric.m-brand .num{color:var(--brand)} .metric.m-purple .num{color:var(--purple)}
+.statusbar{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.statusbar .bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--gray-bg)}
+.statusbar .bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.7}
+.p-green{background:var(--green-bg);color:var(--green)} .p-orange{background:var(--orange-bg);color:var(--orange)}
+.p-blue{background:var(--blue-bg);color:var(--blue)} .p-purple{background:var(--purple-bg);color:var(--purple)}
+.p-red{background:var(--red-bg);color:var(--red)} .p-amber{background:var(--amber-bg);color:var(--amber)}
+.p-gray{background:var(--gray-bg);color:var(--muted)}
+.p-outline{border:1px solid var(--line);color:var(--muted);background:transparent;font-weight:600}
+
+/* focus actions */
+.focus-list{display:grid;gap:10px}
+@media(min-width:900px){.focus-list{grid-template-columns:1fr 1fr}}
+.focus{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);
+  display:flex;gap:12px}
+.focus .rank{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+.focus.hot .rank{background:var(--red)}
+.focus .act{font-weight:650;white-space:pre-line}
+.focus .sub{color:var(--muted);font-size:13px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 12px}
+
+/* filters */
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);
+  display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:820px){.filters{grid-template-columns:1.4fr 1fr auto;align-items:center}}
+.filters input[type=search],.filters select{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);
+  font-size:13.5px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+
+/* opportunity cards */
+.opp-grid{display:grid;gap:12px}
+@media(min-width:860px){.opp-grid{grid-template-columns:1fr 1fr}}
+.opp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.opp .top{padding:16px 16px 12px}
+.opp .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.opp h3{margin:0;font-size:16.5px;line-height:1.4}
+.opp .client{color:var(--muted);font-size:13.5px;margin-top:4px}
+.opp .stage{font-size:13.5px;margin-top:8px}
+.opp .stage b{color:var(--brand)}
+.kv{margin-top:10px;display:grid;gap:7px;font-size:13.5px}
+.kv div{display:grid;grid-template-columns:64px 1fr;gap:8px}
+.kv dt{color:var(--faint);font-weight:600}
+.kv dd{margin:0}
+.opp .foot{border-top:1px solid var(--line);background:var(--surface2);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.opp .foot .date{color:var(--muted);font-size:12.5px}
+.toggle{margin-left:auto;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);font-weight:700;font-size:13.5px;cursor:pointer;color:var(--brand)}
+.detail{display:none;border-top:1px solid var(--line);padding:14px 16px 16px}
+.detail.open{display:block}
+.detail h4{margin:14px 0 6px;font-size:13px;color:var(--faint);letter-spacing:.04em}
+.detail h4:first-child{margin-top:0}
+.detail p{margin:0;font-size:14px}
+.mini-tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mini-tl li{position:relative;padding:8px 0 8px 18px;border-left:2px solid var(--line);margin-left:5px}
+.mini-tl li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.mini-tl .d{font-size:12.5px;color:var(--faint);font-weight:700}
+.mini-tl .e{font-size:13.5px}
+.mini-tl .pr{font-size:12.5px;color:var(--muted)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+@media(max-width:560px){.tl li{grid-template-columns:1fr;gap:4px}}
+.tl .date{font-weight:800;font-size:13.5px;color:var(--brand);padding-top:2px;overflow-wrap:anywhere}
+.tl .date small{display:block;color:var(--faint);font-weight:600;overflow-wrap:anywhere}
+.tl .ev{font-size:14px}
+.tl .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.more{display:block;margin:14px auto 0;min-height:42px;padding:8px 22px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);font-weight:700;cursor:pointer;color:var(--brand)}
+
+/* todos */
+.todo-list{display:grid;gap:8px}
+.todo{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
+.todo.done{opacity:.62}
+.todo .act{font-weight:600;font-size:14.5px;white-space:pre-line}
+.todo.done .act{text-decoration:line-through}
+.todo .sub{grid-column:1/-1;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.group-title{margin:18px 0 8px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.group-title:first-of-type{margin-top:0}
+
+/* figures */
+.fig-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.fig-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.fig-grid{grid-template-columns:repeat(3,1fr)}}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow)}
+.fig .lab{color:var(--muted);font-size:13px;font-weight:650}
+.fig .val{font-size:19px;font-weight:800;line-height:1.35;margin:4px 0;color:var(--brand2)}
+.fig .note{color:var(--muted);font-size:12.5px}
+
+
+/* history */
+.history-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 16px 16px}
+.history-box summary{cursor:pointer;font-weight:700;color:var(--brand);padding:12px 0 6px;min-height:40px}
+.hist-opp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2);margin-bottom:8px}
+.hist-opp .name{font-weight:700}
+.hist-opp .sub{color:var(--muted);font-size:13px;margin-top:3px}
+
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;text-align:center}
+footer .warn{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:800;
+  padding:5px 16px;border-radius:999px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker"><span class="badge">只读共享版</span><span>内部商机看板 · 快照</span></div>
+    <h1>长护险商机及项目抓手</h1>
+    <p>只读共享版 · 数据截至 2026 年 12 月 20 日 · 快照不会自动更新。本页为某一时点的数据快照，后续进展以主空间最新记录为准。</p>
+    <div class="meta" id="heroMeta"></div>
+  </header>
+
+  <nav class="toc" aria-label="页面导航">
+    <a href="#overview">概览</a><a href="#todos">待办抓手</a><a href="#opps">商机</a>
+    <a href="#timeline">时间线</a><a href="#figures">关键数字</a><a href="#history">历史空间</a>
+  </nav>
+
+  <section id="overview">
+    <div class="sec-head"><h2>概览</h2><span class="sub">截至 2026-12-20</span></div>
+    <div class="metrics" id="metrics"></div>
+    <div class="statusbar">
+      <div class="bar" id="statusBar" role="img" aria-label="商机状态分布"></div>
+      <div class="legend" id="statusLegend"></div>
+    </div>
+  </section>
+
+  <section id="todos">
+    <div class="sec-head"><h2 id="todoTitle">待办抓手</h2><span class="sub">未完成的全部显示，不截断 · 按优先级排 · 已完成与已关闭的在历史空间</span><span class="count" id="todoCount"></span></div>
+    <div class="focus-list" id="focusList"></div>
+  </section>
+
+  <section id="opps">
+    <div class="sec-head"><h2>商机卡片</h2><span class="sub">点「展开详情」看卡点 / 推进抓手 / 下一步 / 该商机时间线</span><span class="count" id="oppCount"></span></div>
+    <div class="filters">
+      <input type="search" id="oppSearch" placeholder="搜索商机、客户、地区、关键人…" aria-label="搜索商机">
+      <select id="oppRegion" aria-label="按地区筛选"></select>
+      <div class="chips" id="oppStatusChips" role="group" aria-label="按状态筛选"></div>
+    </div>
+    <div class="opp-grid" id="oppGrid"></div>
+    <div class="empty" id="oppEmpty" hidden>没有符合条件的商机，换个筛选试试。</div>
+  </section>
+
+  <section id="timeline">
+    <div class="sec-head"><h2>全局时间线</h2><span class="sub">按日期倒序</span><span class="count" id="tlCount"></span></div>
+    <div class="filters">
+      <input type="search" id="tlSearch" placeholder="搜索事件内容…" aria-label="搜索时间线">
+      <select id="tlOpp" aria-label="按商机筛选"></select>
+      <div class="chips" id="tlTypeChips" role="group" aria-label="按类型筛选"></div>
+    </div>
+    <ol class="tl" id="tlList"></ol>
+    <div class="empty" id="tlEmpty" hidden>没有符合条件的事件。</div>
+    <button class="more" id="tlMore" type="button">显示更多</button>
+  </section>
+
+  <section id="figures">
+    <div class="sec-head"><h2>关键数字</h2><span class="sub">报价、目标与规模口径</span><span class="count" id="figCount"></span></div>
+    <div class="fig-grid" id="figGrid"></div>
+  </section>
+
+  <section id="history">
+    <div class="sec-head"><h2 id="historyTitle">历史空间</h2><span class="sub">已关闭商机与已完成待办都在这里，平时不用打开</span></div>
+    <details class="history-box">
+      <summary id="historySummary">展开历史空间</summary>
+      <div id="historyWrap"></div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="warn">内部资料，请勿外传</div>
+    <div>长护险商机及项目抓手（只读共享版）· 数据截至 2026 年 12 月 20 日 · 快照不会自动更新</div>
+  </footer>
+</div>
+
+<script>
+var DATA = {"as_of": "2026-12-20", "opportunities": [{"id": 1, "name": "福州人保健康长护险试点与扩大试点", "region": "福州", "client": "人保健康（社会保险业务部·长护险项目组）+ 福建电信", "stage": "推进中·补材料/等入围", "status": "推进中", "priority": "高", "scale": "30 台机器在供（10 台缺红外，分 2 批）；部署服务器分 500 台/200 台两档；客户预算口径曾提 5 万元", "key_people": "郭志T、电信许巍、李成总、杜宁（算法成本确认）", "blocker": "电信内流程与短名单入围未完成；流量卡/正式卡待谈；人员跟踪算法成本待确认", "lever": "福建电信 12 月中旬短名单入围 + 人保健康补材料；扩大试点面谈；另一地市需求的 Word 完善版", "next_action": "盯入围启动与补材料、跟电信谈正式流量卡、确认人员跟踪算法成本", "last_progress_date": "2026-12-10", "sort_order": 0, "closed": false, "closed_date": ""}, {"id": 2, "name": "福州国寿长护险设备测试下发护理机构", "region": "福州", "client": "国寿（社会保险业务部·长护险项目组）→ 护理机构", "stage": "推进中·设备已寄出测试", "status": "推进中", "priority": "高", "scale": "4 台（2 台带雷达用于失能评估、2 台纯红外用于护理），配流量卡，费用我方出", "key_people": "郭志T、肖峰（流量卡准备）", "blocker": "医保局接口未打通", "lever": "尽快打通医保局接口出效果；国寿进展盯控", "next_action": "确认 4 台到货安装与测试人员、推进医保接口", "last_progress_date": "2026-12-07", "sort_order": 1, "closed": false, "closed_date": ""}, {"id": 3, "name": "厦门电信/厦门医保局长护险与中医理疗监管测试", "region": "厦门", "client": "厦门电信 + 厦门医保局（张处）", "stage": "推进中·部署测试环境", "status": "推进中", "priority": "高", "scale": "演示需 1 台起步；医保局另想测中医理疗真实服务监测（防骗保）", "key_people": "郭志T、许巍、双红、医保局张处、易联众卢灿鹏/吴潮生（接口）", "blocker": "医保局文件疑似引导激光雷达（红外可能不被接受，许巍警告非激光雷达可能彻底没机会，已争取一周）；厦门只有信创内部算力池，算力申请中；医保接口人未对接上", "lever": "材料口径模糊化（只说非可见光无感感知/无感监管终端，选型页并列激光雷达与红外）；红外主推 + 激光雷达成品备用；侧重 AI 算法展示；天翼云已开通赶紧部署", "next_action": "部署测试环境、找许巍帮忙对接医保接口人、联系易联众谈合作；周四（12月17日）郭志T与双红一起去厦门，中医理疗场景先报标准版即可（只报一个，不双报价）", "last_progress_date": "2026-12-14", "sort_order": 2, "closed": false, "closed_date": ""}, {"id": 4, "name": "福建省民康医养护理机构设备租赁", "region": "福建省（总部广州，后续泉州/厦门可能入围）", "client": "民康医养（人保下面较大机构，几百人）", "stage": "暂缓·价格卡点", "status": "暂缓", "priority": "中", "scale": "价格合适先租 20 台看效果，效果好考虑全部租用", "key_people": "陈经理/陈兰英、董事长（报价已上报）", "blocker": "反馈价格偏高；要与内部 IT 系统对接、定方案后才能测试；担忧医保局认可度（若认可毫米波就不愿为红外多花钱）", "lever": "先租后买补差价方案；购买价九折申请、上量再降；常规数据回传免费、个性化收接口费；我司主导商务模式", "next_action": "给 IT 对接方案 + 降价/租买结合新报价，保持联系等采购需求", "last_progress_date": "2026-11-19", "sort_order": 3, "closed": false, "closed_date": ""}, {"id": 5, "name": "福建电信短名单入围与另一地市需求", "region": "福建省", "client": "福建电信", "stage": "推进中·12月中旬启动入围", "status": "推进中", "priority": "高", "scale": "另一地市已有需求（未具名）", "key_people": "福建电信分管领导（待对接）、销售侧、许巍、李成总", "blocker": "分管领导渠道未对接上；入围材料待补齐；对电信报价口径（收费模式/报价单单位）待内部确认", "lever": "短名单入围窗口；给电信的 Word 完善版（硬件图 + 人保健康效果截图脱敏 + 附件报告）", "next_action": "销售找渠道对接分管领导、备齐入围材料、交付 Word 完善版；确认收费模式与报价口径后对电信报价", "last_progress_date": "2026-12-14", "sort_order": 4, "closed": false, "closed_date": ""}, {"id": 6, "name": "厦门移动政企合作", "region": "厦门", "client": "厦门移动政企部", "stage": "早期接触", "status": "早期接触", "priority": "中", "scale": "未定", "key_people": "政企总经理（已对接上）、郭志T朋友的同学（政企部）", "blocker": "对方尚不了解项目具体情况", "lever": "先发产品简介；移动侧推硬件、算法优先的打法", "next_action": "发产品简介、争取交流会", "last_progress_date": "2026-12-10", "sort_order": 5, "closed": false, "closed_date": ""}, {"id": 7, "name": "福建省立医院清洁消毒过程监测（延伸场景）", "region": "福州·延伸场景", "client": "福建省立医院", "stage": "已约现场·周三ICU 11床", "status": "推进中", "priority": "高", "scale": "先寄 1 台设备交流展示；业主已约周三 ICU 11 床现场", "key_people": "郭志T、双红、flary（寄设备）", "blocker": "清洁消毒过程监测的技术难度未评估（12-14 已发重症监护病房床单元日常清洁消毒流程视频待评估）；设备到位待确认，时间紧", "lever": "非长护险的医院场景复制；业主直接约 ICU 现场，决策链短", "next_action": "周三（12月16日）到福州 ICU 11 床现场对接，确认设备到位与监测难度评估；双红周三先到福州", "last_progress_date": "2026-12-14", "sort_order": 6, "closed": false, "closed_date": ""}, {"id": 8, "name": "内部：新产品投票与2027年软销目标", "region": "内部", "client": "内部（办事处投票 + 年度任务）", "stage": "风险/待结果", "status": "风险/待结果", "priority": "高", "scale": "2027 年软销任务 1000 万元（钟sir下达）；硬件只算毛利、扣成本后利润才算软销", "key_people": "顺、钟sir、10 多位办事处经理", "blocker": "新产品投票只选前五、其余基本没投资；拉票效果不好，办事处投票要抵押成本，核心疑虑是智在看护能否快速推进和落单", "lever": "投票结果（原定 12 月 10 日周四左右公布，截图内未见结果，待确认）；用福州/厦门落单进展对冲疑虑", "next_action": "确认投票结果、把试点落单证据同步给办事处", "last_progress_date": "2026-12-08", "sort_order": 7, "closed": true, "closed_date": "2026-12-19"}, {"id": 9, "name": "湖北黄冈移动与医保局方案", "region": "湖北黄冈", "client": "黄冈移动客户 + 医保局", "stage": "早期·客户拿方案与医保局沟通", "status": "早期接触", "priority": "中", "scale": "未定", "key_people": "申贵良", "blocker": "客户要求屏蔽浩鲸字样", "lever": "移动客户主动拿方案去聊医保局，是渠道自驱线索", "next_action": "跟进黄冈移动与医保局沟通结果、是否需要去品牌化材料支持", "last_progress_date": "2026-11-27", "sort_order": 8, "closed": false, "closed_date": ""}, {"id": 10, "name": "新疆移动与医保局融合展厅推广", "region": "新疆", "client": "新疆移动分公司 + 医保局", "stage": "线索跟进·展会/展厅配合方式待定", "status": "早期接触", "priority": "高", "scale": "移动与医保局共同推广智在看护类设备，洽谈建立融合展厅；销售已在移动侧建商机线索", "key_people": "于潇、申贵良、销售侧", "blocker": "申贵良此前未听说此事；展会/展厅具体怎么推进、怎么配合还在跟进", "lever": "移动+医保局共同推广是高价值入口，展厅是长期展示抓手；先问清销售线索细节", "next_action": "向销售问清展会时间地点、展厅洽谈进度与我方配合方式（设备/材料/人员）", "last_progress_date": "2026-12-15", "sort_order": 9, "closed": false, "closed_date": ""}, {"id": 11, "name": "深圳医保局长护险系统升级标", "region": "深圳", "client": "深圳市医疗保障局", "stage": "评估基本不满足·倾向只看开标结果", "status": "暂缓", "priority": "中", "scale": "预算340.51万元（日报口径），12月16日08:30开标，不接受联合体", "key_people": "申贵良、涂辉云、谢双红、李建先、马总（标书来源）", "blocker": "基于现网系统升级、疑似被人引导，功能对标基本不满足；没有现成功能，成功也需拿到现有版本代码迭代；销售未必参与", "lever": "只看开标结果，中标方是后续系统/终端合作对象；评分重现网理解与针对性支撑", "next_action": "确认是否买标书的最终决定；12月16日开标后看中标方并评估合作切入", "last_progress_date": "2026-12-10", "sort_order": 10, "closed": false, "closed_date": ""}, {"id": 12, "name": "天翼物联内部上架", "region": "电信集团", "client": "天翼物联（电信集团内部上架，非对外）", "stage": "接触中·待产品证书与集团侧测试", "status": "推进中", "priority": "高", "scale": "终端上架：带雷达零售2100、不带雷达1800（11月30日口径）", "key_people": "申贵良、肖辉峰、李建先、涂辉云", "blocker": "上架没那么快：要具备产品证书、还要在电信集团侧测试；品牌命名冲突——内部推广不能用浩鲸字样，别的部门又不允许用智在看护", "lever": "现阶段先按客户要求去品牌化改简介/设备标识；产品简介按天翼物联样板做；高清渲染图已提供", "next_action": "盯产品证书与集团侧测试进度；确认上架品牌口径最终版", "last_progress_date": "2026-11-30", "sort_order": 11, "closed": false, "closed_date": ""}, {"id": 13, "name": "小微企业定向采购标与软著抓手", "region": "待核实", "client": "某地医保/政府采购（链接截断，地点待核实）", "stage": "不符合资格·放弃投标，转软著与合作", "status": "暂缓", "priority": "中", "scale": "纯软件平台标；主观分65分，小微企业另有分，著作权占5分", "key_people": "涂辉云、于潇、申贵良、谢双红、肖辉峰、李晴（软著申请）", "blocker": "专门面向小微企业采购，我方不符合要求；建设内容与主线不搭，基本是指定/给当地小微企业开绿灯", "lever": "研究著作权控标打法、软著开始申请；研究中标的当地企业、考虑合作", "next_action": "软著申请启动（先问李晴）；中标结果出来后研究当地中标企业合作可能", "last_progress_date": "2026-12-03", "sort_order": 12, "closed": false, "closed_date": ""}, {"id": 14, "name": "云南长护险标（东软运作）", "region": "云南", "client": "云南（具体地市截图未明，待核实）", "stage": "已公示·我方未中", "status": "暂缓", "priority": "中", "scale": "约400万元，价格顶格报", "key_people": "申贵良、涂辉云、肖辉峰", "blocker": "东软运作得很好、很快公示，我方下次再战", "lever": "复盘东软运作打法与顶格报价，盯后续标与中标方合作", "next_action": "确认该标具体项目与中标结果细节，沉淀复盘", "last_progress_date": "2026-11-27", "sort_order": 13, "closed": false, "closed_date": ""}, {"id": 15, "name": "浩鲸智护官网留资线索", "region": "官网", "client": "官网客户咨询留资", "stage": "已认领待跟进", "status": "早期接触", "priority": "低", "scale": "12月14日、12月15日各1条留资，均已确认接收认领", "key_people": "李建先、涂辉云", "blocker": "留资未接收会每小时重复提醒，需及时认领", "lever": "官网助手自动推送留资到售前群", "next_action": "确认两条留资的跟进结果与客户需求", "last_progress_date": "2026-12-15", "sort_order": 14, "closed": false, "closed_date": ""}, {"id": 16, "name": "电信展会省份客户演示", "region": "电信渠道", "client": "省份客户（展会现场）", "stage": "展会已结束·待反馈", "status": "推进中", "priority": "中", "scale": "省份客户到场要展示；竞对提及万达信息", "key_people": "申贵良、涂辉云、谢双红", "blocker": "演示账号没数据，福州人保数据不能在这种会议展示；客户自己演示操作有难度", "lever": "录屏视频演示（现有数据、关键信息打码）替代现场操作，可复用", "next_action": "问电信展会反馈（12月7日申贵良忙应标未问）；确认录屏视频是否已交付", "last_progress_date": "2026-12-07", "sort_order": 15, "closed": false, "closed_date": ""}, {"id": 17, "name": "新设备分辨率没有老设备好", "region": "", "client": "", "stage": "", "status": "推进中", "priority": "中", "scale": "", "key_people": "", "blocker": "", "lever": "赶紧解决", "next_action": "", "last_progress_date": "2026-12-15", "sort_order": 16, "closed": false, "closed_date": ""}], "events": [{"id": 62, "date": "2026-12-15", "opportunity_id": 15, "opportunity_label": "浩鲸智护官网留资线索", "type": "进展", "event": "官网助手再推客户咨询留资，已确认接收认领；李建先提醒未接收会每小时重复发", "progress": "待跟进"}, {"id": 48, "date": "2026-12-15", "opportunity_id": 10, "opportunity_label": "新疆移动与医保局融合展厅推广", "type": "待办", "event": "申贵良回复还没听说；销售在移动那边已建立商机线索，说移动要搞展会、销售想推我方产品，具体怎么推进怎么配合还在跟进中", "progress": "待问清销售线索细节"}, {"id": 60, "date": "2026-12-14", "opportunity_id": 15, "opportunity_label": "浩鲸智护官网留资线索", "type": "进展", "event": "官网助手推送客户咨询留资，已确认接收认领（客户姓名不录入）", "progress": "待跟进"}, {"id": 51, "date": "2026-12-14", "opportunity_id": 10, "opportunity_label": "新疆移动与医保局融合展厅推广", "type": "进展", "event": "于潇同步：新疆移动分公司与医保局共同推广智在看护类设备，目前正在洽谈建立融合展厅，问申贵良是否知道", "progress": "新商机线索出现"}, {"id": 47, "date": "2026-12-14", "opportunity_id": 7, "opportunity_label": "行程安排", "type": "待办", "event": "与双红沟通好：双红周三先到福州，周四一起去厦门；周三是否见客户待定；顺提醒客户买哪个就只报一个，郭志T定中医理疗场景先报标准版即可", "progress": "周三福州、周四厦门行程锁定"}, {"id": 46, "date": "2026-12-14", "opportunity_id": 5, "opportunity_label": "产品命名", "type": "决策", "event": "两款设备定名为标准版、增强版，群内确认现在也这样叫", "progress": "命名统一：标准版=热成像，增强版=热成像+毫米波"}, {"id": 45, "date": "2026-12-14", "opportunity_id": 5, "opportunity_label": "福建电信报价", "type": "报价", "event": "智在看护终端报价单对电信报的方案讨论：标准版（热成像版）零售 1800、折扣 1400，月租行零售 95、折扣 75，租期 24 个月；增强版（热成像+毫米波版，在标准版基础上）零售 2000（原报 2100 后调整）、折扣 1600，月租行零售 100、折扣 85，租期 24 个月。注：表内单位栏疑似写反（1400 标元/台/月、75 标元/台），推测应为设备价元/台、月租元/台/月，标注待核实，不要当确定口径", "progress": "报价方案成形，单位与最终版待核实"}, {"id": 44, "date": "2026-12-14", "opportunity_id": 7, "opportunity_label": "福建省立医院", "type": "进展", "event": "业主直接跟 ICU 约了周三 11 床，问来不来得及；确认在福州", "progress": "现场约访已定，时间紧"}, {"id": 43, "date": "2026-12-14", "opportunity_id": 5, "opportunity_label": "福建电信报价模式", "type": "报价", "event": "设备租赁费收完后继续收 AI 算法费，电信许巍反馈客户侧不太好操作；建议改为 100 元收 24 个月，之后 AI 算法包含到软件及运维费用里；24 个月后不再收月租、只收软件运维费", "progress": "新收费模式提议，待确认：AI 费是否含在软件运维费内、24 个月前是否不收软件运维费，群内提问未见答复"}, {"id": 42, "date": "2026-12-14", "opportunity_id": 7, "opportunity_label": "福建省立医院", "type": "待办", "event": "发出重症监护病房床单元日常清洁消毒流程视频，问用设备监测这个过程有没有难度", "progress": "技术难度待评估"}, {"id": 52, "date": "2026-12-10", "opportunity_id": 11, "opportunity_label": "深圳医保局长护险系统升级标", "type": "卡点", "event": "李建先发系统功能对标表；申贵良判断基本上不满足，问还需要买标书吗；谢双红说标书是在现有版本上优化升级、没有现成功能，主要看成功后能否要到现有版本代码迭代；申贵良说这个被人引导、基于现网升级，销售未必会参与", "progress": "倾向不参与/只看，12月16日开标"}, {"id": 41, "date": "2026-12-10", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "进展", "event": "天翼云主机包（周期 2 个）创建成功，群内要求赶紧部署", "progress": "部署条件就绪"}, {"id": 40, "date": "2026-12-10", "opportunity_id": 7, "opportunity_label": "福建省立医院", "type": "进展", "event": "医院想用终端监测清洁人员对设备消毒、清洁的过程，初步计划下周一交流展示，需要寄一台设备过去", "progress": "延伸场景新商机"}, {"id": 39, "date": "2026-12-10", "opportunity_id": 6, "opportunity_label": "厦门移动", "type": "进展", "event": "已对接上政企总经理，待他了解项目具体情况后发产品简介", "progress": "关键人对接上"}, {"id": 38, "date": "2026-12-10", "opportunity_id": 5, "opportunity_label": "福建电信", "type": "进展", "event": "福建电信 12 月中旬启动短名单入围；电信内流程中人保健康在补相关材料", "progress": "入围窗口临近"}, {"id": 50, "date": "2026-12-09", "opportunity_id": 11, "opportunity_label": "深圳医保局长护险系统升级标", "type": "进展", "event": "申贵良拿到标书文件（马总那边），请涂辉云谢双红先看与我司匹配度；内容为医保系统升级开发（长护险参保管理、数据初始化/系统改造/接口改造）+医保真实世界数据应用系统运营；评分多针对现网理解与针对性支撑", "progress": "匹配度评估中，待结论决定是否买标书"}, {"id": 37, "date": "2026-12-09", "opportunity_id": 5, "opportunity_label": "福建电信/厦门移动", "type": "待办", "event": "了解福建电信分管领导、让销售看有无渠道对接；厦门移动政企部请朋友问同学能否安排交流；中医理疗是厦门医保局需求，厦门移动是看合作机会，销售侧同步了解", "progress": "渠道拓展中"}, {"id": 36, "date": "2026-12-08", "opportunity_id": 8, "opportunity_label": "内部投票", "type": "风险", "event": "新产品投票本周四左右公布、只选前五，其余基本没投资；已找 10 多位办事处经理拉票效果不太好，办事处投票要抵押成本，核心疑虑是智在看护能否快速推进和落单", "progress": "投资与落单压力"}, {"id": 57, "date": "2026-12-07", "opportunity_id": 16, "opportunity_label": "电信展会省份客户演示", "type": "待办", "event": "涂辉云问电信展会搞完了有什么反馈，申贵良说在忙应标、还没有来得及问", "progress": "展会反馈待问"}, {"id": 49, "date": "2026-12-07", "opportunity_id": 11, "opportunity_label": "深圳医保局长护险系统升级标", "type": "进展", "event": "涂辉云转发深圳市医保局医保系统升级服务（长护险）项目链接，问能否拿到标书；申贵良说马总先看看", "progress": "标书获取中"}, {"id": 35, "date": "2026-12-07", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "进展", "event": "厦门电信已与医保局沟通好，准备部署测试环境：电信申请算力资源中估计很快下来；医保局张处除长护险场景外，还想测中医理疗场景监测是否真实进行服务、解决骗保问题", "progress": "测试环境 + 新场景双推进"}, {"id": 34, "date": "2026-12-07", "opportunity_id": 3, "opportunity_label": "厦门/福州待办", "type": "待办", "event": "群内派单：厦门联系易联众谈合作、移动侧推硬件算法优先；福州了解人保健康内部流程、推进人保健康电信内部流程、国寿进展盯控", "progress": "五项抓手派单"}, {"id": 33, "date": "2026-12-07", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "卡点", "event": "人保 30 台机器有 10 台缺红外，计划分 2 批次提供，需先把旧机器寄回来；同日发出生产环境部署资源申请（100 设备）文件", "progress": "供货分批，回收旧机是前置"}, {"id": 32, "date": "2026-12-07", "opportunity_id": 2, "opportunity_label": "福州国寿", "type": "进展", "event": "4 台构成确认：2 台带雷达用于失能评估、2 台纯红外用于护理", "progress": "双技术路线同场测试"}, {"id": 31, "date": "2026-12-04", "opportunity_id": 2, "opportunity_label": "福州国寿", "type": "进展", "event": "国寿 4 台设备（2 台评估、2 台护理）已寄出", "progress": "设备在途"}, {"id": 55, "date": "2026-12-03", "opportunity_id": 13, "opportunity_label": "小微企业定向采购标与软著抓手", "type": "决策", "event": "于潇建议研究著作权控标打法、搞类似软著；涂辉云定软著要开始申请，谢双红问是否找李晴，涂辉云说先问下；于潇建议研究中标的当地企业、考虑合作", "progress": "软著申请成抓手"}, {"id": 53, "date": "2026-12-03", "opportunity_id": 13, "opportunity_label": "小微企业定向采购标与软著抓手", "type": "卡点", "event": "涂辉云发某采购链接问能否参与；核查为专门面向小微企业采购、我方不符合要求，纯软件平台、建设内容与主线不搭；于潇拆解：主观分65分、小微企业另有分、著作权占5分，基本指定/给当地小微企业开绿灯", "progress": "放弃投标，转合作与软著"}, {"id": 54, "date": "2026-12-01", "opportunity_id": 16, "opportunity_label": "电信展会省份客户演示", "type": "卡点", "event": "省份客户过来要展示，讨论演示环境还是录屏：演示账号没数据、福州人保数据不能在这种会议展示、客户自己演示有难度；定录屏播放（现有数据、关键信息打码），谢双红录几分钟视频；涂辉云提及竞对万达信息", "progress": "录屏脱敏演示方案"}, {"id": 30, "date": "2026-12-01", "opportunity_id": 3, "opportunity_label": "厦门/福州", "type": "报价", "event": "发出《智在看护软硬一体化报价单+技术参数-1130xm.xlsx》", "progress": "报价单文件已出"}, {"id": 61, "date": "2026-11-30", "opportunity_id": 12, "opportunity_label": "天翼物联内部上架", "type": "卡点", "event": "天翼物联上架需要终端，谢双红报带雷达零售2100、不带雷达1800；肖辉峰说上架在接触、没那么快，要具备产品证书、还要在电信集团侧测试；申贵良确认是他们内部上架不是对外；天翼物联急要设备高清图，肖辉峰已发最新渲染图", "progress": "证书+集团测试是前置"}, {"id": 29, "date": "2026-11-30", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "报价", "event": "报价调整：护理/评估监管终端设备 A 按月租赁 55 元/台、设备 B 60 元/台，总共 30 台两款数量分布待定；人保健康报价按此调整", "progress": "报价下调落地"}, {"id": 28, "date": "2026-11-30", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "卡点", "event": "厦门内部只有信创内部算力池，想了解福州试点网络通信模式；需系统部署网络拓扑图，内网为天翼云需标注；设备是否支持信创部署环境待确认", "progress": "部署环境约束"}, {"id": 27, "date": "2026-11-30", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "卡点", "event": "医保局接口：易联众卢灿鹏说对接医保局接口不归他负责，要找吴潮生但一直没通过，可能要找许巍帮忙找接口人对接", "progress": "接口人卡点"}, {"id": 59, "date": "2026-11-27", "opportunity_id": 14, "opportunity_label": "云南长护险标（东软运作）", "type": "风险", "event": "申贵良同步云南这个标东软运作得很好、很快公示、价格顶报；肖辉峰报400W，涂辉云说下次再战", "progress": "约400万元已公示，我方未中"}, {"id": 58, "date": "2026-11-27", "opportunity_id": 12, "opportunity_label": "天翼物联内部上架", "type": "卡点", "event": "产品简介按天翼物联样板AI生成、当天要；品牌冲突：物联网公司内部宣传不要浩鲸字样，要求改智在看护并抹掉设备标识，李建先说智在看护不能用、别的部门不允许，申贵良说一定要用浩鲸别人就不上架，现阶段先按客户要求改", "progress": "去品牌化先行"}, {"id": 56, "date": "2026-11-27", "opportunity_id": 9, "opportunity_label": "湖北黄冈移动与医保局方案", "type": "进展", "event": "申贵良同步：湖北黄冈移动客户拿着我方方案与医保局聊，也屏蔽浩鲸字样", "progress": "渠道自驱沟通中"}, {"id": 26, "date": "2026-11-27", "opportunity_id": 8, "opportunity_label": "内部目标", "type": "决策", "event": "口径澄清：扣除成本剩下的利润才是软销，各地各项目有高有低", "progress": "软销计算口径明确"}, {"id": 25, "date": "2026-11-26", "opportunity_id": 8, "opportunity_label": "内部目标", "type": "决策", "event": "领导（钟sir）下达 2027 年任务：软销做到 1000 万元；硬件可只算毛利", "progress": "年度目标锁定"}, {"id": 24, "date": "2026-11-20", "opportunity_id": 2, "opportunity_label": "福州国寿", "type": "决策", "event": "流量卡费用确认由我方出，不是国寿出；下周要跟电信谈用正式卡", "progress": "成本归属明确"}, {"id": 23, "date": "2026-11-20", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "决策", "event": "厦门材料口径调整：前面模糊处理，只说非可见光无感感知形态、无感监管终端，不点技术种类；选型上并列激光雷达（成像更清晰）与红外热成像（成本更低、适合规模铺量、机构负担轻），按预算与实际需求提供", "progress": "材料策略落地"}, {"id": 22, "date": "2026-11-19", "opportunity_id": 1, "opportunity_label": "内部报价", "type": "报价", "event": "智在看护项目报价单（租赁）总价 130 元/台/月，由 65+30+15+20 四项构成（分项名称截图不清，待核实）", "progress": "报价结构待核实"}, {"id": 21, "date": "2026-11-19", "opportunity_id": 2, "opportunity_label": "福州国寿", "type": "决策", "event": "思路：通过国寿下发到护理机构，尽快打通与医保局接口更快出效果；国寿多配几台设备并配好流量卡，肖峰帮忙准备", "progress": "下发路径明确"}, {"id": 20, "date": "2026-11-19", "opportunity_id": 4, "opportunity_label": "民康医养", "type": "卡点", "event": "对方拒绝现阶段推进：要与内部 IT 系统对接、定方案后才能测试；我方提拿一台测试被婉拒，等确认采购方案再安排", "progress": "暂缓，非彻底丢单"}, {"id": 19, "date": "2026-11-19", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "待办", "event": "下周厦门交流演示需要 1 台设备；安排懂设备的人一同去厦门，时间由郭志T定", "progress": "演示排期中"}, {"id": 18, "date": "2026-11-18", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "风险", "event": "群内转发人保原话截图（技术路线对比，嵌套小图细节待核实）", "progress": "待核实，不下结论"}, {"id": 17, "date": "2026-11-18", "opportunity_id": 4, "opportunity_label": "民康医养", "type": "卡点", "event": "报价已提交董事长，反馈价格偏高，后续保持联系、有采购需求再对接", "progress": "报价被卡"}, {"id": 16, "date": "2026-11-17", "opportunity_id": 4, "opportunity_label": "民康医养", "type": "风险", "event": "补充：公司总部在广州；先租转购买的担忧是医保局认可度，若医保局认可毫米波方案就不愿多花钱上红外", "progress": "认可度决定价格空间"}, {"id": 15, "date": "2026-11-17", "opportunity_id": 4, "opportunity_label": "民康医养", "type": "卡点", "event": "与陈经理沟通：租用/购买价格对方觉得太贵待负责人回复；有 IT 系统需同步打卡与服务项目数据到医保局，需系统对接（常规回传可免费、个性化收接口费）；倾向先租几个月、满足要求转购买；后续泉州厦门可能入围布局；自有服务器可省服务器/存储费，算法与流量成本省不了", "progress": "需求与模式基本摸清，价格是主卡点"}, {"id": 14, "date": "2026-11-16", "opportunity_id": 4, "opportunity_label": "民康医养", "type": "进展", "event": "机构想看设备谈价格：价格合适先租 20 台看效果，效果好考虑全部租用，机构好几百人；是人保下面比较大的机构，上半年调研拜访过；群内定优先考虑我司主导的商务模式", "progress": "明确商机出现"}, {"id": 13, "date": "2026-11-16", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "决策", "event": "内部策略：红外热成像主推看客户接受度，激光雷达方案暂不回绝（说法：调测中、价格高性价比低）；找市面激光雷达成品一同带去备用", "progress": "双路线策略定调"}, {"id": 12, "date": "2026-11-16", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "风险", "event": "许巍语音警告：最好一定要激光雷达，否则下周不是激光雷达可能彻底没机会；已争取一周；重点侧重算法/影像展示，客户对设备平台无所谓、关键看 AI 能力", "progress": "演示成败关键点"}, {"id": 11, "date": "2026-11-16", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "风险", "event": "厦门医保对护理机构提要求的文件（医保局官网 2026-11-02）被转发，群内判断要挖是哪个厂家引导的", "progress": "疑似竞品引导参数"}, {"id": 10, "date": "2026-11-16", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "报价", "event": "找到与山西标书匹配的激光模组：云适 CS30 不带 RGB 黑色盖板点云版，样机 1500 元、50 台内 1400、51-100 台 1300、101-1000 台 900 多元（尾数截图截断，待核实）", "progress": "激光备选有价可依"}, {"id": 9, "date": "2026-11-13", "opportunity_id": 3, "opportunity_label": "厦门医保局", "type": "风险", "event": "群内提醒：上激光雷达对人体安全性不合格", "progress": "激光路线有安全合规疑问"}, {"id": 8, "date": "2026-11-13", "opportunity_id": 5, "opportunity_label": "福建电信另一地市", "type": "进展", "event": "电信另一地市有需求，需在原 Word 上增加硬件图片、人保健康使用效果截图（患者隐私不显示）、附件报告，下周一左右给完善美观版", "progress": "新地市需求出现，材料待交付"}, {"id": 7, "date": "2026-11-11", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "报价", "event": "算法成本测算：人员跟踪 9 元/小时待杜宁确认；不做跟踪 3 毛/小时，做跟踪 10 分钟一个视频需 1 块多", "progress": "成本待确认，直接影响报价"}, {"id": 6, "date": "2026-11-10", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "卡点", "event": "部署服务器要求分 500 台/200 台两档；群内提客户就 5 万元", "progress": "预算约束明显，部署要分档"}, {"id": 5, "date": "2026-11-05", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "待办", "event": "电信许巍出差，计划下周与李成总聊扩大试点；协调人保健康流量卡负责人、经办人", "progress": "扩大试点面谈待排期"}, {"id": 4, "date": "2026-10-29", "opportunity_id": 1, "opportunity_label": "福州人保健康/国寿", "type": "进展", "event": "确认对口部门：社会保险业务部·长护险项目组", "progress": "关键部门锁定"}, {"id": 3, "date": "2026-10-28", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "报价", "event": "流量资费口径：本地权限最低 0.64 元/G，保底 5G 以上 0.32 元/G，后向流量池", "progress": "资费底价明确"}, {"id": 2, "date": "2026-10-27", "opportunity_id": 2, "opportunity_label": "福州国寿", "type": "进展", "event": "跟进国寿协调确定人员，开始设备测试", "progress": "测试启动"}, {"id": 1, "date": "2026-10-27", "opportunity_id": 1, "opportunity_label": "福州人保健康", "type": "进展", "event": "跟进电信申请测试用流量卡；人保倾向租赁", "progress": "电信租赁要等设备先测试、跑出数据、同步评估数量后再谈"}], "action_items": [{"id": 1, "opportunity_id": 7, "opportunity_label": "福建省立医院", "action": "周三（12月16日）福州 ICU 11 床现场对接，确认设备到位与监测难度评估", "owner": "郭志T/双红", "due_text": "12月16日周三·紧急", "status": "已完成", "priority": "高", "sort_order": 0, "closed": false}, {"id": 2, "opportunity_id": 3, "opportunity_label": "厦门医保局", "action": "周四（12月17日）与双红去厦门，中医理疗只报标准版", "owner": "郭志T/双红", "due_text": "12月17日周四", "status": "已完成", "priority": "高", "sort_order": 1, "closed": false}, {"id": 3, "opportunity_id": 5, "opportunity_label": "福建电信", "action": "确认新收费模式口径（100元×24个月后转软件运维费含AI、24个月前是否免软件运维费）并核实报价单单位写反问题，再对电信报价", "owner": "郭志T/顺/谢谢", "due_text": "对电信报价前", "status": "已完成", "priority": "高", "sort_order": 2, "closed": false}, {"id": 4, "opportunity_id": 5, "opportunity_label": "福建电信", "action": "福建电信短名单入围：备齐材料、盯 12 月中旬启动", "owner": "郭志T/销售", "due_text": "12月中旬", "status": "待办", "priority": "高", "sort_order": 3, "closed": false}, {"id": 5, "opportunity_id": 1, "opportunity_label": "福州人保健康", "action": "人保健康补材料跟进 + 电信内流程推进", "owner": "郭志T", "due_text": "", "status": "进行中", "priority": "高", "sort_order": 4, "closed": false}, {"id": 6, "opportunity_id": 1, "opportunity_label": "福州人保健康/国寿", "action": "跟电信谈正式流量卡", "owner": "顺/肖峰", "due_text": "", "status": "已完成", "priority": "高", "sort_order": 5, "closed": false}, {"id": 7, "opportunity_id": 1, "opportunity_label": "福州人保健康", "action": "确认人员跟踪算法成本 9 元/小时", "owner": "杜宁确认", "due_text": "", "status": "已完成", "priority": "高", "sort_order": 6, "closed": false}, {"id": 8, "opportunity_id": 3, "opportunity_label": "厦门医保局", "action": "厦门测试环境部署：算力到位后立即部署，天翼云已开通", "owner": "谢谢/郭志T", "due_text": "算力到位即部署", "status": "进行中", "priority": "高", "sort_order": 7, "closed": false}, {"id": 9, "opportunity_id": 3, "opportunity_label": "厦门医保局", "action": "找许巍帮忙对接医保局接口人；联系易联众谈合作", "owner": "谢谢/郭志T", "due_text": "", "status": "待办", "priority": "高", "sort_order": 8, "closed": false}, {"id": 10, "opportunity_id": 3, "opportunity_label": "厦门医保局", "action": "厦门演示双路线：红外主推 + 激光雷达成品备用，材料用模糊口径", "owner": "郭志T/谢谢", "due_text": "演示前", "status": "已完成", "priority": "中", "sort_order": 9, "closed": false}, {"id": 11, "opportunity_id": 2, "opportunity_label": "福州国寿", "action": "国寿 4 台到货安装、测试人员确认、医保接口打通、国寿进展盯控", "owner": "郭志T/肖峰", "due_text": "", "status": "进行中", "priority": "高", "sort_order": 10, "closed": false}, {"id": 12, "opportunity_id": 1, "opportunity_label": "福州人保健康", "action": "人保 30 台分 2 批供货：先回收旧机器、补齐 10 台红外", "owner": "flary", "due_text": "", "status": "进行中", "priority": "中", "sort_order": 11, "closed": false}, {"id": 13, "opportunity_id": 4, "opportunity_label": "民康医养", "action": "给 IT 对接方案 + 先租后买补差价新报价（九折申请），保持联系", "owner": "郭志T", "due_text": "", "status": "已完成", "priority": "中", "sort_order": 12, "closed": false}, {"id": 14, "opportunity_id": 6, "opportunity_label": "厦门移动", "action": "发产品简介给政企总经理、争取交流", "owner": "郭志T", "due_text": "", "status": "已完成", "priority": "中", "sort_order": 13, "closed": false}, {"id": 15, "opportunity_id": 7, "opportunity_label": "福建省立医院", "action": "评估清洁消毒监测难度、寄 1 台设备（已约周三 ICU，仍需确认设备到位）", "owner": "flary/郭志T", "due_text": "周三现场前", "status": "已完成", "priority": "高", "sort_order": 14, "closed": false}, {"id": 16, "opportunity_id": 8, "opportunity_label": "内部投票", "action": "确认新产品投票结果（原定 12 月 10 日周四左右公布，截图未见结果）", "owner": "顺", "due_text": "已到期·待确认", "status": "已完成", "priority": "高", "sort_order": 15, "closed": false}, {"id": 17, "opportunity_id": 5, "opportunity_label": "福建电信另一地市", "action": "给电信另一地市的 Word 完善版交付确认", "owner": "郭志T", "due_text": "", "status": "已完成", "priority": "中", "sort_order": 16, "closed": false}, {"id": 18, "opportunity_id": 10, "opportunity_label": "新疆移动与医保局融合展厅推广", "action": "向销售问清新疆移动展会/融合展厅线索：时间地点、医保局参与程度、我方配合方式", "owner": "申贵良/于潇", "due_text": "尽快", "status": "待办", "priority": "高", "sort_order": 17, "closed": false}, {"id": 19, "opportunity_id": 12, "opportunity_label": "天翼物联内部上架", "action": "盯天翼物联上架：产品证书、电信集团侧测试、品牌口径（浩鲸/智在看护）最终版", "owner": "肖辉峰/申贵良", "due_text": "", "status": "进行中", "priority": "高", "sort_order": 18, "closed": false}, {"id": 20, "opportunity_id": 11, "opportunity_label": "深圳医保局长护险系统升级标", "action": "确认深圳标是否买标书的最终决定；12月16日开标后看中标方评估合作", "owner": "申贵良/涂辉云", "due_text": "12月16日开标", "status": "已完成", "priority": "中", "sort_order": 19, "closed": false}, {"id": 21, "opportunity_id": 13, "opportunity_label": "小微企业定向采购标与软著抓手", "action": "软著申请启动：先问李晴流程，梳理可申请的软件著作权（著作权在部分标中占5分）", "owner": "谢双红/涂辉云", "due_text": "", "status": "已完成", "priority": "中", "sort_order": 20, "closed": false}, {"id": 22, "opportunity_id": 9, "opportunity_label": "湖北黄冈移动与医保局方案", "action": "跟进黄冈移动拿方案与医保局沟通结果", "owner": "申贵良", "due_text": "", "status": "待办", "priority": "中", "sort_order": 21, "closed": false}, {"id": 23, "opportunity_id": 16, "opportunity_label": "电信展会省份客户演示", "action": "问电信展会反馈，确认脱敏录屏演示视频已交付并可复用", "owner": "申贵良/谢双红", "due_text": "", "status": "待办", "priority": "中", "sort_order": 22, "closed": false}, {"id": 24, "opportunity_id": null, "opportunity_label": "对齐客户决策的思维", "action": "1、符合政策\n2、价格合适\n3、业务效果到位\n4、服务到位\n5、适合安装部署的要求", "owner": "", "due_text": "", "status": "待办", "priority": "中", "sort_order": 23, "closed": false}, {"id": 25, "opportunity_id": null, "opportunity_label": "每两周进行复盘", "action": "先哥组织", "owner": "", "due_text": "", "status": "待办", "priority": "中", "sort_order": 24, "closed": false}], "key_figures": [{"id": 1, "label": "2027 软销目标", "value": "1000 万元", "note": "硬件只算毛利，扣成本后利润才算软销", "sort_order": 0}, {"id": 2, "label": "人保健康终端租赁", "value": "A款 55 / B款 60 元/台/月", "note": "共 30 台，两款数量分布待定", "sort_order": 1}, {"id": 3, "label": "标准版（热成像）对电信报价", "value": "零售 1800 / 折扣 1400，月租 95 / 75", "note": "租期 24 个月；单位栏疑似写反，待核实", "sort_order": 2}, {"id": 4, "label": "增强版（热成像+毫米波）", "value": "零售 2000 / 折扣 1600，月租 100 / 85", "note": "零售原报 2100 后调整；租期 24 个月，单位待核实", "sort_order": 3}, {"id": 5, "label": "收费模式提议", "value": "100 元 × 24 个月", "note": "之后不再收月租，改收含 AI 算法的软件运维费（待确认）", "sort_order": 4}, {"id": 6, "label": "智在看护租赁报价单", "value": "130 元/台/月", "note": "65+30+15+20 四项构成，分项名称待核实", "sort_order": 5}, {"id": 7, "label": "流量资费底价", "value": "0.64 元/G", "note": "保底 5G 以上 0.32 元/G，后向流量池", "sort_order": 6}, {"id": 8, "label": "算法成本", "value": "跟踪 9 元/小时（待确认）", "note": "不做人员跟踪 0.3 元/小时", "sort_order": 7}, {"id": 9, "label": "激光模组云适 CS30", "value": "样机 1500 / 50台内 1400 / 51-100台 1300", "note": "101-1000 台 900 多元，尾数待核实", "sort_order": 8}, {"id": 10, "label": "部署服务器分档", "value": "500 台 / 200 台", "note": "生产环境资源申请按 100 设备", "sort_order": 9}, {"id": 11, "label": "民康医养规模", "value": "先租 20 台", "note": "机构几百人，效果好考虑全部租用", "sort_order": 10}, {"id": 12, "label": "国寿测试", "value": "4 台", "note": "2 台雷达评估 + 2 台纯红外护理", "sort_order": 11}, {"id": 13, "label": "深圳长护险系统标预算", "value": "340.51 万元", "note": "12月16日08:30开标；内部评估基本不满足", "sort_order": 12}, {"id": 14, "label": "云南标（东软）", "value": "约400 万元", "note": "价格顶格报，已公示，我方未中", "sort_order": 13}]};
+
+var allOpps = DATA.opportunities, events = DATA.events, actions = DATA.action_items, figures = DATA.key_figures;
+var opps = allOpps.filter(function(o){return !o.closed;});
+var closedOpps = allOpps.filter(function(o){return o.closed;});
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+
+var STATUS_CLASS = {"推进中":"p-green","暂缓":"p-orange","早期接触":"p-blue","风险/待结果":"p-purple"};
+var STATUS_COLOR = {"推进中":"#1a9e5c","暂缓":"#e06a1b","早期接触":"#2f74d6","风险/待结果":"#7c4dd6"};
+var TYPE_CLASS = {"进展":"p-green","卡点":"p-orange","报价":"p-amber","决策":"p-blue","风险":"p-purple","待办":"p-gray"};
+var PRI_CLASS = {"高":"p-red","中":"p-amber","低":"p-gray"};
+var TODO_CLASS = {"待办":"p-blue","进行中":"p-green","暂缓":"p-orange","已完成":"p-gray"};
+function pill(text, cls){return '<span class="pill '+(cls||"p-gray")+'">'+esc(text)+'</span>';}
+function statusPill(s){return pill(s, STATUS_CLASS[s]||"p-gray");}
+function priPill(p){return pill("优先级 "+p, PRI_CLASS[p]||"p-gray");}
+
+/* hero + overview */
+var unfinished = actions.filter(function(a){return !a.closed && a.status!=="已完成";});
+var completed = actions.filter(function(a){return !a.closed && a.status==="已完成";});
+var closedTodos = actions.filter(function(a){return a.closed;});
+var byStatus = {};
+opps.forEach(function(o){byStatus[o.status]=(byStatus[o.status]||0)+1;});
+var blocked = (byStatus["暂缓"]||0)+(byStatus["风险/待结果"]||0);
+$("heroMeta").innerHTML =
+  "<span><b>"+opps.length+"</b> 条当前商机</span><span><b>"+events.length+"</b> 条时间线事件</span>"+
+  "<span><b>"+unfinished.length+"</b> 项未完成待办抓手</span><span><b>"+figures.length+"</b> 张关键数字卡</span>";
+$("metrics").innerHTML =
+  metric(opps.length,"当前商机","覆盖福州 / 厦门 / 福建 / 新疆 / 深圳等地","m-brand")+
+  metric(byStatus["推进中"]||0,"推进中","含试点、测试、入围与现场对接","m-green")+
+  metric(blocked,"卡点暂缓","暂缓 "+(byStatus["暂缓"]||0)+" 条 · 已关闭 "+closedOpps.length+" 条在历史空间","m-orange")+
+  metric(unfinished.length,"未完成待办抓手","已完成 "+completed.length+" 项在历史空间","m-purple");
+function metric(n,lab,note,cls){return '<div class="metric '+cls+'"><div class="num">'+n+'</div><div class="lab">'+esc(lab)+'</div><div class="note">'+esc(note)+"</div></div>";}
+var statusOrder = ["推进中","早期接触","暂缓","风险/待结果"];
+$("statusBar").innerHTML = statusOrder.filter(function(s){return byStatus[s];}).map(function(s){
+  return '<span style="width:'+(byStatus[s]/opps.length*100)+'%;background:'+STATUS_COLOR[s]+'"></span>';}).join("");
+$("statusLegend").innerHTML = statusOrder.filter(function(s){return byStatus[s];}).map(function(s){
+  return '<span><i style="background:'+STATUS_COLOR[s]+'"></i>'+esc(s)+" "+byStatus[s]+"</span>";}).join("");
+
+/* current focus: unfinished, high priority first */
+var priRank = {"高":0,"中":1,"低":2};
+var focus = unfinished.slice().sort(function(a,b){
+  return (priRank[a.priority]-priRank[b.priority]) || (a.sort_order-b.sort_order);});
+$("todoTitle").textContent = "待办抓手（未完成 "+focus.length+"）";
+$("todoCount").textContent = "全部 "+focus.length+" 项 · 高优先级 "+focus.filter(function(a){return a.priority==="高";}).length+" 项";
+$("focusList").innerHTML = focus.map(function(a,i){
+  return '<article class="focus'+(a.priority==="高"?" hot":"")+'"><div class="rank">'+(i+1)+'</div><div>'+
+    '<div class="act">'+esc(a.action)+"</div>"+
+    '<div class="sub">'+priPill(a.priority)+pill(a.status,TODO_CLASS[a.status])+
+    "<span>"+esc(a.opportunity_label)+"</span>"+
+    (a.owner?"<span>负责人："+esc(a.owner)+"</span>":"")+
+    (a.due_text?"<span>时限："+esc(a.due_text)+"</span>":"")+
+    "</div></div></article>";}).join("");
+
+/* opportunities */
+var regions = [];
+opps.forEach(function(o){if(o.region && regions.indexOf(o.region)<0)regions.push(o.region);});
+$("oppRegion").innerHTML = '<option value="">全部地区</option>'+regions.map(function(r){
+  return '<option value="'+esc(r)+'">'+esc(r)+"</option>";}).join("");
+var oppStatus = "";
+var oppStatuses = ["", "推进中","暂缓","早期接触","风险/待结果"];
+$("oppStatusChips").innerHTML = oppStatuses.map(function(s){
+  return '<button type="button" class="chip" data-status="'+esc(s)+'" aria-pressed="'+(s===""?"true":"false")+'">'+(s||"全部状态")+"</button>";}).join("");
+$("oppStatusChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  oppStatus=b.getAttribute("data-status");
+  Array.prototype.forEach.call(this.children,function(c){c.setAttribute("aria-pressed", c===b?"true":"false");});
+  renderOpps();
+});
+$("oppSearch").addEventListener("input",renderOpps);
+$("oppRegion").addEventListener("change",renderOpps);
+
+function oppEvents(id){return events.filter(function(e){return e.opportunity_id===id;});}
+function renderOpps(){
+  var q=$("oppSearch").value.trim().toLowerCase(), region=$("oppRegion").value;
+  var list=opps.filter(function(o){
+    if(region && o.region!==region)return false;
+    if(oppStatus && o.status!==oppStatus)return false;
+    if(q){var hay=(o.name+" "+o.region+" "+o.client+" "+o.stage+" "+o.key_people+" "+o.blocker+" "+o.lever+" "+o.next_action+" "+o.scale).toLowerCase();
+      if(hay.indexOf(q)<0)return false;}
+    return true;});
+  $("oppCount").textContent="显示 "+list.length+" / "+opps.length+" 条";
+  $("oppEmpty").hidden=list.length>0;
+  $("oppGrid").innerHTML=list.map(function(o){
+    var evs=oppEvents(o.id);
+    var tl=evs.length?'<ul class="mini-tl">'+evs.map(function(e){
+      return "<li><div class=\"d\">"+esc(e.date)+" · "+esc(e.type)+"</div><div class=\"e\">"+esc(e.event)+"</div>"+
+        (e.progress?'<div class="pr">进展：'+esc(e.progress)+"</div>":"")+"</li>";}).join("")+"</ul>"
+      :'<p style="color:var(--muted)">暂无时间线记录。</p>';
+    return '<article class="opp"><div class="top">'+
+      '<div class="tags">'+statusPill(o.status)+priPill(o.priority)+(o.region?pill(o.region,"p-outline"):"")+"</div>"+
+      "<h3>"+esc(o.name)+"</h3>"+
+      (o.client?'<div class="client">'+esc(o.client)+"</div>":"")+
+      (o.stage?'<div class="stage">阶段：<b>'+esc(o.stage)+"</b></div>":"")+
+      '<dl class="kv">'+
+      (o.scale?"<div><dt>规模</dt><dd>"+esc(o.scale)+"</dd></div>":"")+
+      (o.blocker?"<div><dt>卡点</dt><dd>"+esc(o.blocker)+"</dd></div>":"")+
+      (o.next_action?"<div><dt>下一步</dt><dd>"+esc(o.next_action)+"</dd></div>":"")+
+      "</dl></div>"+
+      '<div class="foot"><span class="date">最近进展 '+(esc(o.last_progress_date)||"—")+" · 时间线 "+evs.length+' 条</span>'+
+      '<button type="button" class="toggle" aria-expanded="false">展开详情</button></div>'+
+      '<div class="detail">'+
+      (o.key_people?"<h4>关键人</h4><p>"+esc(o.key_people)+"</p>":"")+
+      (o.lever?"<h4>推进抓手</h4><p>"+esc(o.lever)+"</p>":"")+
+      (o.blocker?"<h4>卡点</h4><p>"+esc(o.blocker)+"</p>":"")+
+      (o.next_action?"<h4>下一步</h4><p>"+esc(o.next_action)+"</p>":"")+
+      "<h4>该商机时间线（"+evs.length+" 条）</h4>"+tl+
+      "</div></article>";}).join("");
+  Array.prototype.forEach.call($("oppGrid").querySelectorAll(".toggle"),function(btn){
+    btn.addEventListener("click",function(){
+      var d=btn.closest(".opp").querySelector(".detail");
+      var open=d.classList.toggle("open");
+      btn.textContent=open?"收起详情":"展开详情";
+      btn.setAttribute("aria-expanded",open?"true":"false");
+    });});
+}
+renderOpps();
+
+/* timeline */
+var tlType="", tlShown=20;
+var tlTypes=["","进展","卡点","报价","决策","风险","待办"];
+$("tlTypeChips").innerHTML=tlTypes.map(function(t){
+  return '<button type="button" class="chip" data-type="'+esc(t)+'" aria-pressed="'+(t===""?"true":"false")+'">'+(t||"全部类型")+"</button>";}).join("");
+$("tlTypeChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  tlType=b.getAttribute("data-type"); tlShown=20;
+  Array.prototype.forEach.call(this.children,function(c){c.setAttribute("aria-pressed", c===b?"true":"false");});
+  renderTl();
+});
+$("tlOpp").innerHTML='<option value="">全部商机</option>'+allOpps.map(function(o){
+  return '<option value="'+o.id+'">'+esc(o.name)+(o.closed?"（已关闭）":"")+"</option>";}).join("");
+$("tlSearch").addEventListener("input",function(){tlShown=20;renderTl();});
+$("tlOpp").addEventListener("change",function(){tlShown=20;renderTl();});
+$("tlMore").addEventListener("click",function(){tlShown+=20;renderTl();});
+function renderTl(){
+  var q=$("tlSearch").value.trim().toLowerCase(), oid=$("tlOpp").value;
+  var list=events.filter(function(e){
+    if(oid && String(e.opportunity_id)!==oid)return false;
+    if(tlType && e.type!==tlType)return false;
+    if(q && (e.event+" "+e.progress+" "+e.opportunity_label).toLowerCase().indexOf(q)<0)return false;
+    return true;});
+  $("tlCount").textContent="显示 "+Math.min(tlShown,list.length)+" / "+list.length+" 条（共 "+events.length+" 条）";
+  $("tlEmpty").hidden=list.length>0;
+  $("tlMore").style.display=list.length>tlShown?"block":"none";
+  $("tlList").innerHTML=list.slice(0,tlShown).map(function(e){
+    return "<li><div class=\"date\">"+esc(e.date)+"<small>"+esc(e.opportunity_label)+"</small></div><div>"+
+      '<div class="ev">'+esc(e.event)+"</div>"+
+      '<div class="meta">'+pill(e.type,TYPE_CLASS[e.type]||"p-gray")+
+      (e.progress?"<span>进展："+esc(e.progress)+"</span>":"")+"</div></div></li>";}).join("");
+}
+renderTl();
+
+/* history: closed opportunities + completed todos */
+var histTotal = closedOpps.length + closedTodos.length + completed.length;
+$("historyTitle").textContent = "历史空间（"+histTotal+"）";
+$("historySummary").textContent = "展开历史空间（已关闭商机 "+closedOpps.length+" · 已完成待办 "+completed.length+(closedTodos.length?" · 已关闭待办 "+closedTodos.length:"")+"）";
+function todoCard(a){
+  return '<article class="todo'+(a.status==="已完成"?" done":"")+'"><div class="act">'+esc(a.action)+"</div>"+
+    "<div>"+priPill(a.priority)+"</div>"+
+    '<div class="sub"><span>'+esc(a.opportunity_label)+"</span>"+
+    (a.owner?"<span>负责人："+esc(a.owner)+"</span>":"")+
+    (a.due_text?"<span>时限："+esc(a.due_text)+"</span>":"")+
+    "<span>状态："+esc(a.status)+"</span></div></article>";
+}
+var histHtml = "";
+if(closedOpps.length){
+  histHtml += '<h3 class="group-title">'+pill("已关闭商机","p-gray")+"<span>"+closedOpps.length+' 条</span></h3>'+
+    closedOpps.map(function(o){
+      return '<article class="hist-opp"><div class="name">'+esc(o.name)+"</div>"+
+        '<div class="sub">'+esc(o.status)+(o.closed_date?" · 关闭于 "+esc(o.closed_date):"")+
+        (o.stage?" · "+esc(o.stage):"")+"</div>"+
+        (o.scale?'<div class="sub">'+esc(o.scale)+"</div>":"")+"</article>";}).join("");
+}
+if(closedTodos.length){
+  histHtml += '<h3 class="group-title">'+pill("已关闭待办抓手","p-gray")+"<span>"+closedTodos.length+' 项</span></h3><div class="todo-list">'+
+    closedTodos.map(todoCard).join("")+"</div>";
+}
+if(completed.length){
+  histHtml += '<h3 class="group-title">'+pill("已完成待办","p-gray")+"<span>"+completed.length+' 项</span></h3><div class="todo-list">'+
+    completed.slice().sort(function(a,b){return a.sort_order-b.sort_order;}).map(todoCard).join("")+"</div>";
+}
+$("historyWrap").innerHTML = histHtml || '<p style="color:var(--muted)">历史空间暂无内容。</p>';
+
+
+/* figures */
+$("figCount").textContent="共 "+figures.length+" 张";
+$("figGrid").innerHTML=figures.map(function(f){
+  return '<article class="fig"><div class="lab">'+esc(f.label)+'</div><div class="val">'+esc(f.value)+"</div>"+
+    (f.note?'<div class="note">'+esc(f.note)+"</div>":"")+"</article>";}).join("");
+</script>
+</body>
+</html>
